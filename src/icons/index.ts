@@ -291,6 +291,8 @@ export { default as VisibilityHiddenIcon } from "./glyph/VisibilityHiddenIcon.sv
 export { default as VisibilityIcon } from "./glyph/VisibilityIcon.svg";
 export { default as VisibilityOffIcon } from "./glyph/VisibilityOffIcon.svg";
 export { default as WalletIcon } from "./glyph/WalletIcon.svg";
+export { default as WarehouseFillIcon } from "./glyph/WarehouseFillIcon.svg";
+export { default as WarehouseIcon } from "./glyph/WarehouseIcon.svg";
 export { default as WarningIcon } from "./glyph/WarningIcon.svg";
 export { default as WebhookIcon } from "./glyph/WebhookIcon.svg";
 export { default as WorkflowIcon } from "./glyph/WorkflowIcon.svg";
