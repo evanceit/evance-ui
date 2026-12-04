@@ -667,6 +667,14 @@ watch(isMenuOpen, () => {
 const isPlaceholder = computed(
     () => !selections.value.length && !!slots.placeholder,
 );
+
+defineExpose({
+    field: formField,
+    input: () => evTextfieldRef.value?.input,
+    focus: () => {
+        evTextfieldRef.value?.focus();
+    },
+});
 </script>
 
 <template>
