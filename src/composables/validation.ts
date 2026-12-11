@@ -37,7 +37,7 @@ export interface FormFieldProps {
     name?: string;
     readonly?: boolean;
     shapers?: Shaper[];
-    validators: Validator[];
+    validators?: Validator[];
     modelValue?: any;
     modelSource?: ModelSource;
     validateOn?:

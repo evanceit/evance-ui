@@ -64,6 +64,13 @@ const meta: Meta<typeof EvSelect> = {
         multiple: {
             control: "boolean",
         },
+        noFilter: {
+            control: "boolean",
+            description:
+                "Disables client-side filtering of items against the search text. " +
+                "Use this with server-side autocomplete, where the server has already filtered the results; " +
+                "otherwise items that don't match on `filterKeys` (title by default) will be hidden.",
+        },
         openOnClear: {
             control: "boolean",
         },
@@ -75,6 +82,37 @@ const meta: Meta<typeof EvSelect> = {
         tags: {
             control: "boolean",
             description: "Selections are shown as an `<ev-tag>`. ",
+        },
+
+        filterKeys: {
+            description:
+                "The item properties to match the search text against. Accepts a string or an array of strings. " +
+                "Keys refer to the internal list item, so `title` and `value` are available, and the original " +
+                "item's fields can be reached through `raw` (e.g. `raw.email`). Defaults to `['title']`. " +
+                "Has no effect when `noFilter` is set.",
+        },
+        filterMode: {
+            description:
+                "How matches across multiple `filterKeys` decide whether an item is shown. " +
+                "`some`: at least one key matches. " +
+                "`every`: every key in `filterKeys` must match. " +
+                "`union`: at least one key matches using the default filter, or every key with a function in `filterKeyFunctions` matches. " +
+                "`intersection`: at least one key matches using the default filter, and every key with a function in `filterKeyFunctions` matches. " +
+                "Without `filterKeyFunctions`, `union` and `intersection` behave like `some`. Defaults to `intersection`.",
+        },
+        filterKeyFunctions: {
+            description:
+                "An object of custom filter functions keyed by item property, e.g. `{ 'raw.email': fn }`. " +
+                "Each function replaces the default filter for that key only and has the same signature as `filterFunction`. " +
+                "A key must also be listed in `filterKeys`, or its function never runs.",
+        },
+        filterFunction: {
+            description:
+                "Replaces the default filter for every key without its own function in `filterKeyFunctions`. " +
+                "Signature: `(value: string, query: string, item) => FilterMatch`. " +
+                "Return `-1` or `false` for no match; return `true`, a match index, a `[start, end]` range, " +
+                "or an array of ranges for a match. The default is a case-insensitive substring match " +
+                "that returns the index of the first occurrence.",
         },
 
         ...omit(EvTextfieldStories.argTypes as any, [
@@ -462,6 +500,8 @@ export const ServerSideAutocompleteWithSelectionCache: Story = {
                         :items="items"
                         :search="search"
                         :menu-open="menuOpen"
+                        no-filter
+                        hide-items-empty
                         item-title="name"
                         item-value="id"
                         behavior="autocomplete"
